@@ -1,0 +1,22 @@
+# Normalise line endings to LF in the repository.
+#
+# This exists because of the public export. `npm run export:public` rewrites
+# every allowlisted file, and on Windows git's autocrlf turns the checked-out
+# copies into CRLF. The exporter then writes LF, so git reports *every* exported
+# file as fully modified even when one line changed — twenty files of noise
+# hiding the four that matter.
+#
+# That is not cosmetic. The safety model for the public repo rests on someone
+# reading the diff before committing it, and a diff nobody can read is a diff
+# nobody reads. Normalising to LF keeps the export honest: files change in the
+# diff when their content changes, and not otherwise.
+* text=auto eol=lf
+
+# Lockfiles and generated JSON: same rule, stated explicitly so a future change
+# to the default cannot quietly reintroduce the problem.
+*.json text eol=lf
+*.md   text eol=lf
+*.ts   text eol=lf
+*.tsx  text eol=lf
+*.mjs  text eol=lf
+*.css  text eol=lf

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./ThemeToggle";
+import { QAdvantageLink } from "./QAdvantageLink";
 import { RATING_SURFACES, POLICY_SURFACES, type Surface } from "@/lib/nav";
 
 /**
@@ -31,13 +32,25 @@ export function Header() {
         screens, where centring is meaningless and reachability is not.
       */}
       <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center gap-4 px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:px-6">
-        <Link href="/" className="flex shrink-0 items-baseline gap-2 md:justify-self-start">
-          <span className="text-[23px] font-bold tracking-[-0.03em] text-fg">PQC</span>
-          <span className="text-[23px] font-bold tracking-[-0.03em] text-accent-ink">
-            Arena
-            <sup className="ml-0.5 align-super text-[12px] font-bold tracking-normal">™</sup>
+        {/* Wordmark plus attribution. Arena is a Q-Advantage product on its own
+            domain, so the parent has to be stated here — nothing else on the
+            page tells a first-time visitor whose rating this is. */}
+        <div className="flex shrink-0 flex-col justify-center md:justify-self-start">
+          <Link href="/" className="flex items-baseline gap-2">
+            <span className="text-[23px] font-bold leading-none tracking-[-0.03em] text-fg">PQC</span>
+            <span className="text-[23px] font-bold leading-none tracking-[-0.03em] text-accent-ink">
+              Arena
+              <sup className="ml-0.5 align-super text-[12px] font-bold tracking-normal">™</sup>
+            </span>
+          </Link>
+          <span className="mt-1 hidden text-[10.5px] font-semibold leading-none text-fg-subtle sm:block">
+            by{" "}
+            <QAdvantageLink
+              showArrow={false}
+              className="underline decoration-border-strong underline-offset-2 transition-colors hover:text-fg"
+            />
           </span>
-        </Link>
+        </div>
 
         <nav
           aria-label="Primary"
@@ -84,12 +97,7 @@ export function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 md:justify-self-end">
-          <a
-            href="https://qadvantage.io"
-            className="hidden text-[12px] font-semibold text-fg-subtle underline decoration-border-strong underline-offset-4 transition-colors hover:text-fg sm:inline"
-          >
-            Q-Advantage ↗
-          </a>
+          <QAdvantageLink className="hidden text-[12px] font-semibold text-fg-subtle underline decoration-border-strong underline-offset-4 transition-colors hover:text-fg sm:inline" />
           <ThemeToggle />
         </div>
       </div>

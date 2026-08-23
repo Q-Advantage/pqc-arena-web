@@ -37,6 +37,8 @@ export function ContactCTA() {
             <div className="flex flex-wrap gap-2">
               <a
                 href={CONTACT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex h-11 items-center rounded border border-fg bg-fg px-5 text-[13.5px] font-bold text-bg transition-opacity hover:opacity-90"
               >
                 Contact us ↗
