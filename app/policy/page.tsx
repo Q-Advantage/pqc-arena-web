@@ -158,6 +158,8 @@ export default function PolicyPage() {
           <span className="px-2 text-fg-faint">·</span>
           <a
             href="https://qadvantage.io/contact"
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-semibold text-fg underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent-ink"
           >
             Dispute a finding ↗

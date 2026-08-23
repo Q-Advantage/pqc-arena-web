@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RATING_SURFACES, POLICY_SURFACES, EXTERNAL_LINKS, type Surface } from "@/lib/nav";
+import { QAdvantageWordmark } from "./QAdvantageLink";
 import { METHODOLOGY_VERSION } from "@/lib/data/arena-criteria";
 
 /**
@@ -83,12 +84,16 @@ export function Footer() {
           <Column title="How it works" items={POLICY_SURFACES} />
 
           <div>
-            <div className="eyebrow mb-3">Q-Advantage</div>
+            <div className="eyebrow mb-3">
+              <QAdvantageWordmark />
+            </div>
             <ul className="space-y-2">
               {EXTERNAL_LINKS.map((l) => (
                 <li key={l.name}>
                   <a
                     href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-[13px] font-semibold text-fg-muted transition-colors hover:text-fg"
                   >
                     {l.name} ↗
@@ -100,7 +105,9 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-5 text-[11.5px] text-fg-subtle">
-          <span>© 2026 Q-Advantage. All rights reserved.</span>
+          <span>
+            © 2026 <QAdvantageWordmark />. All rights reserved.
+          </span>
           <span className="num">Methodology version {METHODOLOGY_VERSION}</span>
         </div>
       </div>
